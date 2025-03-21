@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise for You</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #ffe6f2; /* اللون الوردي الفاتح */
+            color: #333;
+            overflow-x: hidden;
+            transition: background-color 1s ease;
+            position: relative;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+            transition: transform 0.3s ease;
+        }
+        h1 {
+            color: #e60073;
+            opacity: 0; /* الشفافية 0 في البداية */
+            transform: translateY(-20px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        .hidden-message {
+            display: none;
+            margin-top: 20px;
+            font-size: 18px;
+            color: #e60073;
+        }
+        .reveal-btn, .stop-btn {
+            background-color: #e60073;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            transition: transform 0.2s ease;
+        }
+        .reveal-btn:active, .stop-btn:active {
+            transform: scale(1.1);
+        }
+        .image-container {
+            display: none;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .birthday-image {
+            width: 120px;
+            height: auto;
+            border-radius: 10px;
+        }
+        .spacer {
+            height: 800px;
+        }
+        @keyframes hearts {
+            0% { transform: translateY(100vh); opacity: 1; }  /* الشفافية 1 في البداية */
+            100% { transform: translateY(-100vh); opacity: 0; } /* تتحرك لأعلى بشكل أكبر */
+        }
+        .heart {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            font-size: 36px; /* زيادة حجم القلب */
+            color: red;
+            opacity: 1; /* الشفافية 1 */
+            animation: hearts 8s linear forwards; /* زيادة مدة الحركة */
+        }
+        @keyframes backgroundChange {
+            0% { background-color: var(--start-color, #ffccff); } /* استخدام متغير CSS */
+            25% { background-color: #ff99cc; }
+            50% { background-color: #ff6699; }
+            75% { background-color: #ff3366; }
+            100% { background-color: #ffccff; }
+        }
+        .animated-bg {
+            animation: backgroundChange 5s infinite alternate;
+        }
+    </style>
+</head>
+<body>
+    <audio id="backgroundMusic" src="https://files.catbox.moe/1riqqp.mp3"></audio>
+    <div class="container">
+        <h1 id="title">كل سنة و انتِ طيبة يا رغد! 🎉</h1>
+        <p>اضغط Play</p>
+        <button class="reveal-btn" onclick="startSurprise()">Play</button>
+        <button class="stop-btn" onclick="stopSurprise()">Stop</button>
+        
+        <div class="image-container" id="imageContainer">
+            <img src="WhatsApp Image 2025-03-21 at 00.40.56_63aa4c09.jpg" alt="صورة 1" class="birthday-image">
+            <img src="WhatsApp Image 2025-03-21 at 00.41.45_43ec2c5f.jpg" alt="صورة 2" class="birthday-image">
+        </div>
+        
+        <p class="hidden-message" id="hiddenMessage">أنتِ أغلى شخص في حياتي! ❤️</p>
+    </div>
+    <div class="spacer"></div>
+    
+    <script>
+        let heartInterval;
+        let lastBackgroundColor = "#ffe6f2"; // اللون الوردي الفاتح كقيمة افتراضية
+
+        function startSurprise() {
+            document.getElementById("title").style.opacity = "1";
+            document.getElementById("title").style.transform = "translateY(0)";
+            document.getElementById("hiddenMessage").style.display = "block";
+            document.getElementById("imageContainer").style.display = "flex";
+            document.getElementById("backgroundMusic").play();
+            
+            // تعيين لون البداية للخلفية من المتغير lastBackgroundColor
+            document.body.style.setProperty("--start-color", lastBackgroundColor);
+            document.body.classList.add("animated-bg");
+            startHearts();
+        }
+        
+        function stopSurprise() {
+            // حفظ اللون الأخير للخلفية قبل إزالة الفئة
+            lastBackgroundColor = window.getComputedStyle(document.body).backgroundColor;
+            document.getElementById("hiddenMessage").style.display = "none";
+            document.getElementById("imageContainer").style.display = "none";
+            document.getElementById("backgroundMusic").pause();
+            document.body.classList.remove("animated-bg");
+            clearInterval(heartInterval);
+            let hearts = document.querySelectorAll(".heart");
+            hearts.forEach(heart => heart.remove());
+            // إعادة تطبيق اللون الأخير للخلفية
+            document.body.style.backgroundColor = lastBackgroundColor;
+        }
+        
+        function startHearts() {
+            heartInterval = setInterval(() => {
+                let heart = document.createElement("div");
+                heart.className = "heart";
+                heart.innerText = "❤️";
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.animationDuration = (Math.random() * 6 + 6) + "s"; /* زيادة مدة الحركة */
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 9000); /* إزالة القلوب بعد انتهاء الحركة */
+            }, 300);
+        }
+    </script>
+</body>
+</html>
